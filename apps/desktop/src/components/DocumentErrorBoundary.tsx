@@ -27,7 +27,9 @@ export class DocumentErrorBoundary extends Component<Props, State> {
 		return (
 			<div className="flex h-full items-center justify-center p-6">
 				<div className="flex max-w-md flex-col gap-3 text-sm">
-					<p className="m-0 font-medium">This note couldn't be displayed.</p>
+					<p className="m-0 font-medium">
+						This note tried a backflip and couldn't be displayed.
+					</p>
 					<p className="m-0 font-mono text-xs text-muted-foreground">
 						{error.message}
 					</p>

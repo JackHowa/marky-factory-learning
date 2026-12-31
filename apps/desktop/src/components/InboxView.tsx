@@ -213,7 +213,7 @@ export function InboxView({
 		return (
 			<div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1 px-6 text-center text-xs text-muted-foreground">
 				<MingcuteInboxLine className="size-5" />
-				<p>No files in this folder yet.</p>
+				<p>No files in this folder yet. Suspiciously tidy in here.</p>
 			</div>
 		);
 	}
@@ -289,7 +289,7 @@ const InboxRow = memo(function InboxRow({
 	const preview = entry?.preview;
 	const title = preview?.title ?? basename(path);
 	const description = preview
-		? (preview.description ?? "No additional text")
+		? (preview.description ?? "No additional text. Mysterious.")
 		: entry
 			? "Preview unavailable"
 			: "";
@@ -353,7 +353,7 @@ const InboxRow = memo(function InboxRow({
 								path={path}
 								field="description"
 								saved={description}
-								empty="No additional text"
+								empty="No additional text. Mysterious."
 							/>
 						) : (
 							description

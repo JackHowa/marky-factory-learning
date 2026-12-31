@@ -164,7 +164,7 @@ function AppearanceSettings() {
 	return (
 		<SettingsSection
 			title="Appearance"
-			description="Choose the app appearance."
+			description="Light, dark, or whatever your computer thinks. You do you."
 		>
 			<div className="flex items-center gap-2">
 				{(["light", "dark", "system"] as const).map((preference) => (
@@ -190,7 +190,7 @@ function CodeFilesSettings() {
 	return (
 		<SettingsSection
 			title="Code files"
-			description="Choose where code files (JavaScript, Python, etc) are opened."
+			description="Choose where code files (JavaScript, Python, etc) open. No judgment, just destinations."
 		>
 			<div className="flex items-center gap-2">
 				<Button
@@ -296,7 +296,7 @@ function ShortcutSettings({
 				))}
 				{groups.length === 0 ? (
 					<p className="py-10 text-center text-[11px] text-muted-foreground">
-						No shortcuts match this search.
+						No shortcuts match this search. They're shy. Try fewer letters?
 					</p>
 				) : null}
 			</div>

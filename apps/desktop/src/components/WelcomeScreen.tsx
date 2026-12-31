@@ -13,13 +13,14 @@ export function WelcomeScreen({
 				className="welcome-rise text-3xl font-medium tracking-tight"
 				style={{ animationDelay: "0.05s" }}
 			>
-				Welcome to Marky
+				Nanu nanu! Welcome to Marky
 			</h2>
 			<p
 				className="welcome-rise mb-2 text-sm text-muted-foreground"
 				style={{ animationDelay: "0.15s" }}
 			>
-				Let's pick a folder to start writing.
+				Pick a folder and prepare for genius. Or at least really enthusiastic
+				typing.
 			</p>
 			<div
 				className="welcome-rise flex flex-wrap items-center justify-center gap-2"
