@@ -959,7 +959,8 @@ async function leaveCurrentDocument(nextPath?: string): Promise<boolean> {
 	if (viewerStore.get().externalChange.kind !== "conflict") return true;
 	// The conflict banner may be hidden behind the sidebar.
 	toast.error("This note changed on disk", {
-		description: "Choose which version to keep before leaving it.",
+		description:
+			"Two versions walk into a bar. Pick the survivor before you leave.",
 	});
 	return false;
 }

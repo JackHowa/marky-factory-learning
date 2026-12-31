@@ -502,7 +502,8 @@ export function TerminalPanel() {
 							startError ? "text-destructive" : "text-muted-foreground",
 						)}
 					>
-						{startError ?? "No active terminal sessions."}
+						{startError ??
+							"No active terminal sessions. All quiet on the typing front."}
 					</div>
 				)}
 			</div>

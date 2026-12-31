@@ -19,7 +19,7 @@ export function SpellcheckSettingsSection({
 	return (
 		<SettingsSection
 			title="Spellcheck"
-			description="Underline misspelled words as you type."
+			description="Underline misspelled words as you type. Little red squiggles, standing by."
 			action={
 				<Switch
 					aria-label="Check spelling"

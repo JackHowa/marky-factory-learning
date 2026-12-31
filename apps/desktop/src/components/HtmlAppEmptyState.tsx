@@ -19,6 +19,7 @@ export function HtmlAppEmptyState({ path }: { path: string }) {
 						HTML Apps are live, interactive views of your notes: dashboards,
 						trackers, indexes, anything you can describe. They can read and
 						update your notes, and your agent builds one right into this file.
+						Basically wizardry.
 					</p>
 				</div>
 

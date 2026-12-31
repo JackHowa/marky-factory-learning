@@ -93,10 +93,10 @@ export function Sidebar({
 				<div className="flex min-h-0 flex-1 flex-col items-start justify-center gap-3 px-3 text-sm">
 					<div className="flex flex-col gap-1">
 						<p className="font-medium text-sidebar-foreground">
-							No folder selected
+							No folder selected. (Cue tumbleweed.)
 						</p>
 						<p className="text-sidebar-foreground/70">
-							Add a folder to browse files.
+							Add a folder and — poof — files to browse. Real magic.
 						</p>
 					</div>
 					<Button size="sm" onClick={() => void openWorkspace()}>
