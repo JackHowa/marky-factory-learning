@@ -88,6 +88,32 @@ describe("Sidebar", () => {
 		);
 		expect(focusTree).not.toHaveBeenCalled();
 	});
+
+	it("expands and collapses every folder from the header buttons", async () => {
+		const container = document.createElement("div");
+		document.body.append(container);
+		const root = createRoot(container);
+		roots.push(root);
+		act(() =>
+			root.render(
+				<Sidebar
+					files={[{ path: "/workspace/alpha/beta/one.md", modifiedAt: 1 }]}
+					currentPath={null}
+					sortMode="alpha"
+					getDisplayPath={(path) => path.replace("/workspace/", "")}
+					onSortModeChange={() => {}}
+					onSelectFile={() => {}}
+				/>,
+			),
+		);
+		expect(sidebarTree().textContent).not.toContain("one.md");
+
+		await act(async () => headerButton("Expand all folders").click());
+		expect(sidebarTree().textContent).toContain("one.md");
+
+		await act(async () => headerButton("Collapse all folders").click());
+		expect(sidebarTree().textContent).not.toContain("one.md");
+	});
 });
 
 function renderSidebar(onRenameFile: RenameFile) {
@@ -116,6 +142,14 @@ function SidebarHarness({ onRenameFile }: { onRenameFile: RenameFile }) {
 			}}
 		/>
 	);
+}
+
+function headerButton(label: string) {
+	const button = document.querySelector<HTMLButtonElement>(
+		`button[aria-label="${label}"]`,
+	);
+	if (!button) throw new Error(`Missing ${label} button`);
+	return button;
 }
 
 function newFileButton() {

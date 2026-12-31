@@ -249,6 +249,45 @@ describe("useSidebarTree", () => {
 		);
 		expect(folderRow(harness.current.rows, "gamma/delta/").expanded).toBe(true);
 	});
+
+	it("expands every folder at once and persists the state", () => {
+		const harness = renderTree({
+			files: nestedFiles,
+			storageScope: "/workspace",
+		});
+
+		expect(filePaths(harness.current.rows)).toEqual([]);
+
+		act(() => harness.current.expandAllFolders());
+
+		const paths = filePaths(harness.current.rows);
+		expect(paths).toContain("/workspace/alpha/beta/one.md");
+		expect(paths).toContain("/workspace/gamma/delta/two.md");
+		expect(folderRow(harness.current.rows, "alpha/beta/").expanded).toBe(true);
+		expect(storedExpandedFolders("/workspace")).toEqual([
+			"alpha/",
+			"alpha/beta/",
+			"gamma/",
+			"gamma/delta/",
+		]);
+	});
+
+	it("collapses every folder at once and persists the empty state", () => {
+		const harness = renderTree({
+			files: nestedFiles,
+			highlightPath: "/workspace/alpha/beta/one.md",
+			storageScope: "/workspace",
+		});
+
+		expect(filePaths(harness.current.rows)).toContain(
+			"/workspace/alpha/beta/one.md",
+		);
+
+		act(() => harness.current.collapseAllFolders());
+
+		expect(filePaths(harness.current.rows)).toEqual([]);
+		expect(storedExpandedFolders("/workspace")).toEqual([]);
+	});
 });
 
 const nestedFiles: SidebarFile[] = [
@@ -310,4 +349,12 @@ function folderRow(rows: SidebarRow[], id: string) {
 	const row = rows.find((row) => row.kind === "folder" && row.id === id);
 	if (!row || row.kind !== "folder") throw new Error(`Missing folder ${id}`);
 	return row;
+}
+
+function storedExpandedFolders(storageScope: string) {
+	const raw = localStorage.getItem(
+		`marky-sidebar-expanded-folders:${storageScope}`,
+	);
+	if (raw === null) throw new Error("Missing expanded folders in storage");
+	return JSON.parse(raw) as string[];
 }
