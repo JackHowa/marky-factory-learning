@@ -23,6 +23,8 @@ const TWO_SPACE_LANGUAGES = new Set([
 	"md",
 	"ts",
 	"tsx",
+	"yaml",
+	"yml",
 ]);
 export const CODE_BLOCK_COPY_EVENT = "marky:code-block-copy";
 
@@ -33,6 +35,7 @@ lowlight.registerAlias({
 	xml: ["html"],
 	bash: ["sh", "shell"],
 	markdown: ["md"],
+	yaml: ["yml"],
 });
 
 export const MarkyCodeBlock = CodeBlockLowlight.extend({
@@ -231,6 +234,7 @@ const codeBlockLanguages = [
 	{ value: "jsx", label: "JSX" },
 	{ value: "tsx", label: "TSX" },
 	{ value: "json", label: "JSON" },
+	{ value: "yaml", label: "YAML" },
 	{ value: "css", label: "CSS" },
 	{ value: "html", label: "HTML" },
 	{ value: "md", label: "Markdown" },
